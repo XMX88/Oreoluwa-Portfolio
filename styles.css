@@ -1,0 +1,188 @@
+:root{
+  --bg:#000000;
+  --bg2:#050505;
+  --surface:#0b0b0b;
+  --surface-dark:#0b0b0b;
+  --muted:#9aa3b2;
+  --accent:#00d1ff;
+  --glass: rgba(255,255,255,0.04);
+  --media-1: #08121a;
+  --media-2: #071218;
+  --overlay-weak: rgba(255,255,255,0.02);
+  --overlay-mid: rgba(255,255,255,0.03);
+  --overlay-subtle: rgba(255,255,255,0.01);
+  --card-border: rgba(255,255,255,0.03);
+  --radius:12px;
+  --max:1100px;
+  --fw-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* Light theme variables (applied when .light-theme is on <html>) */
+html.light-theme{
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --muted: #5a6b7a;
+  --accent: #006b8f;
+  --glass: rgba(0,0,0,0.04);
+  --text: #0b1720;
+  --bg2: #f0f2f6;
+  --surface-dark: #f0f2f6;
+  --media-1: #e6eef6;
+  --media-2: #dfe9f0;
+  --overlay-weak: rgba(0,0,0,0.02);
+  --overlay-mid: rgba(0,0,0,0.03);
+  --overlay-subtle: rgba(0,0,0,0.01);
+  --card-border: rgba(0,0,0,0.06);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background: linear-gradient(180deg, var(--bg), var(--bg2) 60%);
+  color:var(--text, #e6eef6);
+  font-family:var(--fw-sans);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  transition:background-color 280ms ease, color 280ms ease;
+}
+.container{max-width:var(--max);margin:0 auto;padding:2rem}
+
+.site-header{position:sticky;top:0;backdrop-filter:blur(6px);background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-bottom:1px solid rgba(255,255,255,0.03);transition:background-color 280ms ease,border-color 280ms ease}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem}
+.logo{font-weight:800;color:var(--accent);text-decoration:none;font-size:1.05rem}
+.theme-toggle{margin-left:0.8rem}
+.theme-toggle button{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:0.45rem;border-radius:8px;cursor:pointer}
+.theme-toggle button:focus{outline:2px solid var(--accent)}
+.nav a{color:var(--muted);text-decoration:none;margin-left:1.2rem;font-weight:600;}
+.nav a:hover{color:#fff}
+
+.hero{padding:6rem 0 4rem}
+.hero-grid{display:grid;grid-template-columns:1fr 420px;gap:3rem;align-items:center}
+.hero-copy h1{font-size:2.3rem;margin:0 0 1rem;font-weight:800;letter-spacing:-0.02em; text-align: center;}
+.lead{color:var(--muted);max-width:45ch; text-align: center;transition:color 280ms ease}
+.hero-ctas{margin-top:1.6rem}
+.btn{display:inline-block;padding:0.8rem 1.2rem;border-radius:999px;text-decoration:none;font-weight:700}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#6cf6ff);color:#001018}
+.btn.ghost{border:1px solid rgba(255,255,255,0.06);color:var(--muted);background:transparent;margin-left:0.8rem}
+
+.hero-card{display:flex;justify-content:center}
+.card-mock{width:360px;height:220px;border-radius:14px;background:linear-gradient(180deg,var(--surface),#0b0b0b);box-shadow:0 8px 40px rgba(0,0,0,0.6);padding:1rem;border:1px solid rgba(255,255,255,0.03)}
+.card-top{height:36px;width:100%;background:linear-gradient(90deg,rgba(255,255,255,0.04),transparent);border-radius:8px}
+.card-lines{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.card-lines > div{height:10px;background:linear-gradient(90deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));border-radius:6px}
+.card-lines > div:nth-child(1){width:82%}
+.card-lines > div:nth-child(2){width:60%}
+.card-lines > div:nth-child(3){width:40%}
+
+.about{padding:4rem 2rem}
+.about h2{font-size:1.4rem;margin:0 0 0.5rem}
+.skills{
+  display:flex;
+  flex-direction:column;
+  gap:0.75rem;
+  padding:0;
+  list-style:none;
+  margin-top:1.5rem;
+  max-width:355px
+}
+.skills li{
+  background:var(--glass);
+  padding:0.6rem 1.1rem;
+  border-radius:999px;
+  color:var(--muted);
+  font-weight:600;
+  transition:background-color 280ms ease,color 280ms ease;
+  text-align:center
+}
+
+.projects{padding:4rem 2rem}
+.projects .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.6rem;margin-top:1.4rem}
+.project{background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);padding:1.2rem;border-radius:12px;border:1px solid rgba(255,255,255,0.03);transition:background-color 280ms ease,border-color 280ms ease}
+.project-media{height:140px;border-radius:10px;background:linear-gradient(135deg,#08121a,#071218);box-shadow:inset 0 0 36px rgba(0,0,0,0.6);margin-bottom:0.8rem}
+.project h3{margin:0 0 0.4rem}
+.muted{color:var(--muted);font-size:0.95rem}
+.project-link{color:var(--accent);text-decoration:none;font-weight:700}
+
+.contact{padding:4rem 2rem;text-align:center}
+.site-footer{border-top:1px solid rgba(255,255,255,0.03);padding:1.4rem 0;margin-top:3rem}
+.footnav a{color:var(--muted);margin-left:1rem;text-decoration:none}
+
+@media (max-width:880px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card{order:-1;margin-bottom:1.6rem}
+  .site-header .container{padding:0.8rem 1rem}
+}
+
+@media (max-width:420px){
+  .container{padding:1rem}
+  .hero-copy h1{font-size:1.6rem; text-align: center;}
+}
+
+/* --- Top morphing icon area --- */
+.morph-top{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border-bottom:1px solid rgba(255,255,255,0.02);padding:0.6rem 0}
+.morph-wrap{display:flex;align-items:center;gap:0.85rem}
+.morph-wrap{display:flex;align-items:center;gap:0.85rem;perspective:1400px}
+.morph-icon{width:84px;height:84px;display:flex;align-items:center;justify-content:center;border-radius:16px;cursor:default;transform-style:preserve-3d;will-change:transform;transform-origin:center center}
+.morph-icon svg{display:block;filter:drop-shadow(0 10px 28px rgba(0,0,0,0.62));transition:transform .2s cubic-bezier(.2,.9,.3,1),filter .2s}
+
+/* dynamic shadow using CSS variables updated from JS */
+.morph-icon{--shadow-x:0px;--shadow-y:10px;--shadow-blur:28px}
+.morph-icon svg{filter:drop-shadow(var(--shadow-x) var(--shadow-y) var(--shadow-blur) rgba(0,0,0,0.6))}
+.morph-icon:focus svg,.morph-icon:hover svg{transform:translateY(-4px) scale(1.05)}
+.morph-note{color:var(--muted);font-weight:700;transition:color 280ms ease}
+
+/* make the morphing icon smaller on narrow screens */
+@media (max-width:480px){
+  .morph-wrap{justify-content:center}
+  .morph-icon{width:64px;height:64px}
+  .morph-note{display:none}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .morph-icon svg{transition:none}
+}
+
+/* Profile badge removed: styles cleaned up */
+
+/* --- Advanced profile badge redesign --- */
+.profile-badge{display:flex;flex-direction:column;align-items:center;gap:0.45rem;margin-top:0.8rem}
+.badge{width:132px;height:132px;display:flex;align-items:center;justify-content:center}
+.badge-ring{position:relative;width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:6px;box-sizing:border-box;backdrop-filter:blur(6px)}
+.badge-ring{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.00));border-radius:50%;}
+.badge-img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,0.06);box-shadow:0 10px 30px rgba(0,0,0,0.65);transform:translateZ(0);transition:transform .36s cubic-bezier(.2,.9,.3,1),box-shadow .3s}
+
+/* animated ring (subtle, slow) */
+.badge-ring::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 120deg at 50% 50%, rgba(0,209,255,0.18), rgba(108,246,255,0.12), rgba(0,209,255,0.08));filter:blur(8px);opacity:0.9;z-index:-1;transition:opacity .2s}
+.badge-ring{animation:ring-rotate 12s linear infinite}
+
+.badge-meta{display:flex;flex-direction:column;align-items:center;text-align:center}
+.badge-name{font-weight:800;color:#ffffff;font-size:0.95rem}
+.badge-role{color:var(--muted);font-size:0.82rem;margin-top:2px}
+
+/* hover/focus micro-interactions */
+.badge:focus .badge-img,
+.badge:hover .badge-img{transform:translateY(-6px) scale(1.03) rotateX(4deg);box-shadow:0 22px 46px rgba(0,0,0,0.7)}
+.badge:focus .badge-ring::after,
+.badge:hover .badge-ring::after{opacity:1}
+
+@keyframes ring-rotate{
+  0%{transform:rotate(0deg)}
+  100%{transform:rotate(360deg)}
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .badge-ring{animation:none}
+  .badge-img{transition:none}
+}
+
+/* Responsive adjustments */
+@media (max-width:880px){
+  .badge{width:104px;height:104px}
+  .badge-img{border-width:2px}
+  .badge-name{font-size:0.9rem}
+}
+
+
